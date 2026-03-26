@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Thi Toán 10 – Giữa Kì II</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0e7c61; --teal-light: #d4f4ea; --teal-mid: #1aaa84;
+    --purple: #5b3ec8; --purple-light: #ede9fc; --purple-mid: #7c5ce8;
+    --coral: #c2420e; --coral-light: #fdeee7; --coral-mid: #e05a20;
+    --amber: #a06200; --amber-light: #fff3d6; --amber-mid: #d48a10;
+    --red: #b02020; --red-light: #fdeaea; --red-mid: #d94040;
+    --ink: #1a1a2e; --ink2: #3a3a55; --muted: #7a7a9a;
+    --bg: #f5f5f0; --card: #ffffff;
+    --border: #e2e2dc;
+    --radius: 16px; --radius-sm: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    padding: 2rem 1rem 4rem;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .header .sub {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .header h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--ink);
+    line-height: 1.2; margin-bottom: 0.4rem;
+  }
+  .header p { font-size: 0.95rem; color: var(--muted); }
+
+  /* CHAPTER CARD */
+  .chapter {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .ch-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .ch-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
+  }
+  .ch-title {
+    font-size: 1.05rem; font-weight: 800; color: var(--ink);
+  }
+  .ch-body { padding: 1.2rem 1.4rem; }
+
+  /* SECTION LABEL */
+  .slabel {
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 1rem 0 0.5rem;
+  }
+  .slabel:first-child { margin-top: 0; }
+
+  /* FORMULA GRID */
+  .fgrid { display: grid; gap: 8px; margin-bottom: 0.2rem; }
+  .fgrid.col2 { grid-template-columns: 1fr 1fr; }
+  .fgrid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+  .fgrid.col1 { grid-template-columns: 1fr; }
+  @media (max-width: 560px) {
+    .fgrid.col2, .fgrid.col3 { grid-template-columns: 1fr; }
+  }
+  .fbox {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+  }
+  .fname { font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+  .fval {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88rem; font-weight: 500; color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* NOTE */
+  .note {
+    font-size: 0.83rem; color: var(--ink2);
+    background: #f8f8f5;
+    border-left: 3px solid var(--border);
+    padding: 8px 12px;
+    margin-top: 0.6rem;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.6;
+  }
+
+  /* STATUS BOXES */
+  .status-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 0.5rem; }
+  @media (max-width: 560px) { .status-row { grid-template-columns: 1fr; } }
+  .sbox { border-radius: var(--radius-sm); padding: 10px 13px; }
+
+  /* ILLUSTRATION */
+  .illus-wrap {
+    margin: 1rem 0 0.2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .illus-caption {
+    font-size: 0.75rem; color: var(--muted); text-align: center; font-style: italic;
+  }
+  svg.fig { display: block; max-width: 100%; }
+
+  /* TWO-COL LAYOUT */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* FOOTER */
+  .footer { text-align: center; margin-top: 3rem; font-size: 0.8rem; color: var(--muted); }
+
+  /* ACCENT COLORS per chapter */
+  .c-teal .ch-num   { background: var(--teal-light); color: var(--teal); }
+  .c-teal .ch-header { border-color: var(--teal-light); }
+  .c-purple .ch-num { background: var(--purple-light); color: var(--purple); }
+  .c-coral .ch-num  { background: var(--coral-light); color: var(--coral); }
+  .c-amber .ch-num  { background: var(--amber-light); color: var(--amber); }
+  .c-red .ch-num    { background: var(--red-light); color: var(--red); }
+
+  /* sign boxes */
+  .sbox-green { background: #e6f9f2; border-left: 3px solid #1aaa84; border-radius: 0 6px 6px 0; }
+  .sbox-amber { background: var(--amber-light); border-left: 3px solid var(--amber-mid); border-radius: 0 6px 6px 0; }
+  .sbox-red   { background: var(--red-light); border-left: 3px solid var(--red-mid); border-radius: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="sub">Kết nối tri thức · Lớp 10</div>
+    <h1>Ôn Thi Toán<br>Giữa Kì II</h1>
+    <p>Tóm tắt lý thuyết · Công thức · Ví dụ minh họa</p>
+  </div>
+
+  <!-- ===== CHƯƠNG 1: Hệ thức lượng ===== -->
+  <div class="chapter c-teal">
+    <div class="ch-header">
+      <div class="ch-num">1</div>
+      <div class="ch-title">Hệ thức lượng trong tam giác</div>
+    </div>
+    <div class="ch-body">
+
+      <div class="two-col">
+        <div>
+          <div class="slabel">Định lý côsin</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Cạnh a đối diện góc A</div><div class="fval">a² = b² + c² − 2bc·cos A</div></div>
+            <div class="fbox"><div class="fval">b² = a² + c² − 2ac·cos B</div></div>
+            <div class="fbox"><div class="fval">c² = a² + b² − 2ab·cos C</div></div>
+          </div>
+
+          <div class="slabel">Định lý sin</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fval">a/sin A = b/sin B = c/sin C = 2R</div></div>
+            <div class="fbox"><div class="fname">R = bán kính đường tròn ngoại tiếp</div><div class="fval">R = abc / (4S)</div></div>
+          </div>
+
+          <div class="slabel">Diện tích tam giác</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Cạnh × chiều cao</div><div class="fval">S = ½ · a · h_a</div></div>
+            <div class="fbox"><div class="fname">Hai cạnh và góc xen giữa</div><div class="fval">S = ½ · b · c · sin A</div></div>
+            <div class="fbox"><div class="fname">Công thức Heron (biết 3 cạnh)</div><div class="fval">S = √[p(p−a)(p−b)(p−c)]<br>p = (a+b+c)/2</div></div>
+            <div class="fbox"><div class="fname">Bán kính nội tiếp</div><div class="fval">r = S / p</div></div>
+          </div>
+        </div>
+
+        <!-- SVG minh họa tam giác -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="260" height="220" viewBox="0 0 260 220">
+              <!-- tam giác ABC -->
+              <polygon points="30,190 230,190 130,30" fill="#d4f4ea" stroke="#0e7c61" stroke-width="1.8"/>
+              <!-- cạnh a (BC) -->
+              <text x="130" y="210" text-anchor="middle" font-family="DM Mono,monospace" font-size="14" fill="#0e7c61" font-weight="600">a</text>
+              <!-- cạnh b (AC) -->
+              <text x="185" y="108" text-anchor="start" font-family="DM Mono,monospace" font-size="14" fill="#0e7c61" font-weight="600">b</text>
+              <!-- cạnh c (AB) -->
+              <text x="68" y="108" text-anchor="end" font-family="DM Mono,monospace" font-size="14" fill="#0e7c61" font-weight="600">c</text>
+              <!-- đỉnh -->
+              <circle cx="30" cy="190" r="3" fill="#0e7c61"/>
+              <circle cx="230" cy="190" r="3" fill="#0e7c61"/>
+              <circle cx="130" cy="30" r="3" fill="#0e7c61"/>
+              <!-- tên đỉnh -->
+              <text x="15" y="208" font-family="Nunito,sans-serif" font-size="14" fill="#1a1a2e" font-weight="700">B</text>
+              <text x="232" y="208" font-family="Nunito,sans-serif" font-size="14" fill="#1a1a2e" font-weight="700">C</text>
+              <text x="122" y="22" font-family="Nunito,sans-serif" font-size="14" fill="#1a1a2e" font-weight="700">A</text>
+              <!-- góc A -->
+              <path d="M118 42 Q130 55 142 42" fill="none" stroke="#5b3ec8" stroke-width="1.2"/>
+              <text x="130" y="68" text-anchor="middle" font-family="DM Mono,monospace" font-size="12" fill="#5b3ec8">A</text>
+              <!-- đường cao từ A -->
+              <line x1="130" y1="30" x2="130" y2="190" stroke="#1aaa84" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="136" y="118" font-family="DM Mono,monospace" font-size="11" fill="#1aaa84">h_a</text>
+              <!-- vuông góc -->
+              <rect x="122" y="182" width="8" height="8" fill="none" stroke="#1aaa84" stroke-width="1"/>
+              <!-- đường tròn ngoại tiếp -->
+              <circle cx="130" cy="124" r="98" fill="none" stroke="#e05a20" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+              <circle cx="130" cy="124" r="2.5" fill="#e05a20" opacity="0.8"/>
+              <text x="170" y="65" font-family="DM Mono,monospace" font-size="11" fill="#e05a20">R</text>
+              <line x1="130" y1="124" x2="230" y2="190" stroke="#e05a20" stroke-width="0.8" opacity="0.6"/>
+            </svg>
+            <div class="illus-caption">Tam giác ABC với chiều cao h_a và đường tròn ngoại tiếp R</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== CHƯƠNG 2: Vectơ ===== -->
+  <div class="chapter c-purple">
+    <div class="ch-header">
+      <div class="ch-num">2</div>
+      <div class="ch-title">Vectơ</div>
+    </div>
+    <div class="ch-body">
+      <div class="two-col">
+        <div>
+          <div class="slabel">Tọa độ vectơ & phép toán</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Vectơ AB từ A(x_A, y_A) đến B(x_B, y_B)</div><div class="fval">AB⃗ = (x_B − x_A ; y_B − y_A)</div></div>
+            <div class="fbox"><div class="fname">Tổng / hiệu hai vectơ</div><div class="fval">a⃗ ± b⃗ = (a₁ ± b₁ ; a₂ ± b₂)</div></div>
+            <div class="fbox"><div class="fname">Nhân vô hướng</div><div class="fval">k · a⃗ = (k·a₁ ; k·a₂)</div></div>
+            <div class="fbox"><div class="fname">Độ dài vectơ</div><div class="fval">|a⃗| = √(a₁² + a₂²)</div></div>
+          </div>
+
+          <div class="slabel">Tích vô hướng</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Theo tọa độ</div><div class="fval">a⃗ · b⃗ = a₁b₁ + a₂b₂</div></div>
+            <div class="fbox"><div class="fname">Theo góc</div><div class="fval">a⃗ · b⃗ = |a⃗| · |b⃗| · cos(a⃗, b⃗)</div></div>
+            <div class="fbox"><div class="fname">Điều kiện vuông góc</div><div class="fval">a⃗ ⊥ b⃗ &hArr; a⃗ · b⃗ = 0</div></div>
+          </div>
+
+          <div class="slabel">Điểm đặc biệt</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Trung điểm M của AB</div><div class="fval">M = ( (x_A+x_B)/2 ; (y_A+y_B)/2 )</div></div>
+            <div class="fbox"><div class="fname">Trọng tâm G của △ABC</div><div class="fval">G = ( (x_A+x_B+x_C)/3 ; (y_A+y_B+y_C)/3 )</div></div>
+          </div>
+        </div>
+
+        <!-- SVG minh họa vectơ -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="240" height="200" viewBox="0 0 240 200">
+              <defs>
+                <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1L9 5L1 9" fill="none" stroke="#5b3ec8" stroke-width="1.5" stroke-linecap="round"/>
+                </marker>
+                <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1L9 5L1 9" fill="none" stroke="#1aaa84" stroke-width="1.5" stroke-linecap="round"/>
+                </marker>
+                <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1L9 5L1 9" fill="none" stroke="#e05a20" stroke-width="1.5" stroke-linecap="round"/>
+                </marker>
+              </defs>
+              <!-- trục -->
+              <line x1="20" y1="180" x2="220" y2="180" stroke="#e2e2dc" stroke-width="1"/>
+              <line x1="20" y1="20" x2="20" y2="180" stroke="#e2e2dc" stroke-width="1"/>
+              <!-- lưới nhẹ -->
+              <line x1="70" y1="20" x2="70" y2="180" stroke="#e2e2dc" stroke-width="0.5" stroke-dasharray="3 3"/>
+              <line x1="120" y1="20" x2="120" y2="180" stroke="#e2e2dc" stroke-width="0.5" stroke-dasharray="3 3"/>
+              <line x1="170" y1="20" x2="170" y2="180" stroke="#e2e2dc" stroke-width="0.5" stroke-dasharray="3 3"/>
+              <line x1="20" y1="80" x2="220" y2="80" stroke="#e2e2dc" stroke-width="0.5" stroke-dasharray="3 3"/>
+              <line x1="20" y1="130" x2="220" y2="130" stroke="#e2e2dc" stroke-width="0.5" stroke-dasharray="3 3"/>
+              <!-- vectơ a -->
+              <line x1="30" y1="160" x2="160" y2="90" stroke="#5b3ec8" stroke-width="2" marker-end="url(#arr-p)"/>
+              <text x="88" y="115" font-family="DM Mono,monospace" font-size="13" fill="#5b3ec8" font-weight="500">a⃗</text>
+              <!-- vectơ b -->
+              <line x1="30" y1="160" x2="190" y2="150" stroke="#1aaa84" stroke-width="2" marker-end="url(#arr-t)"/>
+              <text x="112" y="168" font-family="DM Mono,monospace" font-size="13" fill="#1aaa84" font-weight="500">b⃗</text>
+              <!-- vectơ tổng a+b -->
+              <line x1="30" y1="160" x2="200" y2="80" stroke="#e05a20" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-o)"/>
+              <text x="152" y="108" font-family="DM Mono,monospace" font-size="12" fill="#e05a20">a⃗+b⃗</text>
+              <!-- hoàn thành hình bình hành -->
+              <line x1="160" y1="90" x2="200" y2="80" stroke="#e05a20" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>
+              <line x1="190" y1="150" x2="200" y2="80" stroke="#e05a20" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>
+              <!-- điểm gốc -->
+              <circle cx="30" cy="160" r="3" fill="#1a1a2e"/>
+              <text x="20" y="175" font-family="Nunito,sans-serif" font-size="11" fill="#7a7a9a">O</text>
+              <!-- góc giữa hai vectơ -->
+              <path d="M68 148 Q58 138 52 150" fill="none" stroke="#a06200" stroke-width="1"/>
+              <text x="55" y="140" font-family="DM Mono,monospace" font-size="10" fill="#a06200">θ</text>
+            </svg>
+            <div class="illus-caption">Cộng vectơ theo quy tắc hình bình hành</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHƯƠNG 3: Đường thẳng ===== -->
+  <div class="chapter c-coral">
+    <div class="ch-header">
+      <div class="ch-num">3</div>
+      <div class="ch-title">Phương trình đường thẳng</div>
+    </div>
+    <div class="ch-body">
+      <div class="two-col">
+        <div>
+          <div class="slabel">Các dạng phương trình</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Dạng tổng quát</div><div class="fval">ax + by + c = 0</div></div>
+            <div class="fbox"><div class="fname">Dạng hệ số góc (k = tan α)</div><div class="fval">y = kx + m</div></div>
+            <div class="fbox"><div class="fname">Dạng đoạn chắn (a, b ≠ 0)</div><div class="fval">x/a + y/b = 1</div></div>
+            <div class="fbox"><div class="fname">Qua M(x₀, y₀), vectơ pháp tuyến (a, b)</div><div class="fval">a(x − x₀) + b(y − y₀) = 0</div></div>
+          </div>
+
+          <div class="slabel">Khoảng cách & góc</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Khoảng cách từ M(x₀, y₀) đến đt ax+by+c=0</div><div class="fval">d = |ax₀ + by₀ + c| / √(a² + b²)</div></div>
+            <div class="fbox"><div class="fname">Góc giữa hai đường (hệ số góc k₁, k₂)</div><div class="fval">tan α = |(k₁ − k₂) / (1 + k₁k₂)|</div></div>
+          </div>
+
+          <div class="slabel">Vị trí tương đối (ax+by+c=0 và a'x+b'y+c'=0)</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Song song</div><div class="fval">a/a' = b/b' ≠ c/c'</div></div>
+            <div class="fbox"><div class="fname">Trùng nhau</div><div class="fval">a/a' = b/b' = c/c'</div></div>
+            <div class="fbox"><div class="fname">Cắt nhau</div><div class="fval">a/a' ≠ b/b'</div></div>
+          </div>
+        </div>
+
+        <!-- SVG minh họa đường thẳng -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="240" height="200" viewBox="0 0 240 200">
+              <defs>
+                <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1 1L9 5L1 9" fill="none" stroke="#c2420e" stroke-width="1.5" stroke-linecap="round"/>
+                </marker>
+              </defs>
+              <!-- trục tọa độ -->
+              <line x1="15" y1="100" x2="225" y2="100" stroke="#ccc" stroke-width="1" marker-end="url(#arr-c)"/>
+              <line x1="120" y1="185" x2="120" y2="15" stroke="#ccc" stroke-width="1" marker-end="url(#arr-c)"/>
+              <text x="218" y="112" font-family="DM Mono,monospace" font-size="11" fill="#7a7a9a">x</text>
+              <text x="126" y="18" font-family="DM Mono,monospace" font-size="11" fill="#7a7a9a">y</text>
+
+              <!-- đường thẳng d: y = x - 20 tức y = x + 20 (pixel) -->
+              <!-- d: qua (20,180) và (200,0) -->
+              <line x1="30" y1="180" x2="200" y2="30" stroke="#c2420e" stroke-width="1.8"/>
+              <text x="195" y="25" font-family="Nunito,sans-serif" font-size="12" fill="#c2420e" font-weight="700">d</text>
+
+              <!-- điểm M -->
+              <circle cx="60" cy="60" r="3.5" fill="#5b3ec8"/>
+              <text x="65" y="56" font-family="Nunito,sans-serif" font-size="11" fill="#5b3ec8" font-weight="700">M(x₀,y₀)</text>
+
+              <!-- vectơ pháp tuyến n -->
+              <line x1="60" y1="60" x2="95" y2="95" stroke="#1aaa84" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- chân đường vuông góc -->
+              <circle cx="95" cy="95" r="2.5" fill="#1aaa84"/>
+              <!-- vuông góc symbol -->
+              <rect x="89" y="89" width="7" height="7" fill="none" stroke="#1aaa84" stroke-width="1" transform="rotate(-45 92.5 92.5)"/>
+
+              <!-- đoạn khoảng cách d -->
+              <line x1="60" y1="60" x2="95" y2="95" stroke="#a06200" stroke-width="0"/>
+              <text x="62" y="88" font-family="DM Mono,monospace" font-size="12" fill="#a06200" font-weight="500">d</text>
+
+              <!-- hệ số góc -->
+              <line x1="120" y1="100" x2="170" y2="100" stroke="#e2e2dc" stroke-width="1"/>
+              <line x1="170" y1="100" x2="170" y2="55" stroke="#e2e2dc" stroke-width="1"/>
+              <text x="143" y="116" font-family="DM Mono,monospace" font-size="10" fill="#7a7a9a">Δx</text>
+              <text x="175" y="80" font-family="DM Mono,monospace" font-size="10" fill="#7a7a9a">Δy</text>
+              <!-- góc alpha -->
+              <path d="M140 100 Q138 90 145 87" fill="none" stroke="#5b3ec8" stroke-width="1"/>
+              <text x="148" y="96" font-family="DM Mono,monospace" font-size="10" fill="#5b3ec8">α</text>
+            </svg>
+            <div class="illus-caption">Khoảng cách từ điểm M đến đường thẳng d và góc α</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHƯƠNG 4: Đường tròn ===== -->
+  <div class="chapter c-amber">
+    <div class="ch-header">
+      <div class="ch-num">4</div>
+      <div class="ch-title">Đường tròn</div>
+    </div>
+    <div class="ch-body">
+      <div class="two-col">
+        <div>
+          <div class="slabel">Phương trình đường tròn</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Dạng chính tắc — tâm I(a, b), bán kính R</div><div class="fval">(x − a)² + (y − b)² = R²</div></div>
+            <div class="fbox"><div class="fname">Dạng khai triển</div><div class="fval">x² + y² − 2ax − 2by + (a²+b²−R²) = 0</div></div>
+            <div class="fbox"><div class="fname">Xác định tâm & bán kính từ dạng khai triển<br>x²+y²−2Dx−2Ey+F=0</div><div class="fval">I(D, E) ; R = √(D²+E²−F)</div></div>
+          </div>
+
+          <div class="slabel">Vị trí điểm M với đường tròn (C)</div>
+          <div class="status-row">
+            <div class="sbox sbox-green"><div class="fname">M nằm trong (C)</div><div class="fval" style="font-family:'DM Mono',monospace;font-size:.88rem;">IM &lt; R</div></div>
+            <div class="sbox sbox-amber"><div class="fname">M nằm trên (C)</div><div class="fval" style="font-family:'DM Mono',monospace;font-size:.88rem;">IM = R</div></div>
+            <div class="sbox sbox-red"><div class="fname">M nằm ngoài (C)</div><div class="fval" style="font-family:'DM Mono',monospace;font-size:.88rem;">IM &gt; R</div></div>
+          </div>
+
+          <div class="slabel">Vị trí đường thẳng với đường tròn</div>
+          <div class="note">
+            d = khoảng cách từ tâm I đến đường thẳng<br>
+            · <strong>Cắt nhau:</strong> d &lt; R (2 giao điểm)<br>
+            · <strong>Tiếp xúc:</strong> d = R (tiếp tuyến — 1 điểm chung)<br>
+            · <strong>Không cắt:</strong> d &gt; R (không có điểm chung)
+          </div>
+        </div>
+
+        <!-- SVG minh họa đường tròn -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="240" height="210" viewBox="0 0 240 210">
+              <!-- đường tròn (C) -->
+              <circle cx="120" cy="108" r="75" fill="#fff3d6" stroke="#d48a10" stroke-width="1.8"/>
+              <!-- tâm I -->
+              <circle cx="120" cy="108" r="3" fill="#a06200"/>
+              <text x="126" y="107" font-family="Nunito,sans-serif" font-size="12" fill="#a06200" font-weight="700">I(a,b)</text>
+              <!-- bán kính R -->
+              <line x1="120" y1="108" x2="181" y2="60" stroke="#d48a10" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="158" y="77" font-family="DM Mono,monospace" font-size="13" fill="#d48a10" font-weight="500">R</text>
+
+              <!-- điểm trong -->
+              <circle cx="100" cy="90" r="3.5" fill="#1aaa84"/>
+              <text x="80" y="85" font-family="DM Mono,monospace" font-size="10" fill="#1aaa84">M₁</text>
+              <text x="70" y="96" font-family="Nunito,sans-serif" font-size="9" fill="#1aaa84">(trong)</text>
+
+              <!-- điểm trên -->
+              <circle cx="195" cy="108" r="3.5" fill="#a06200"/>
+              <text x="198" y="106" font-family="DM Mono,monospace" font-size="10" fill="#a06200">M₂</text>
+              <text x="196" y="118" font-family="Nunito,sans-serif" font-size="9" fill="#a06200">(trên)</text>
+
+              <!-- điểm ngoài -->
+              <circle cx="60" cy="170" r="3.5" fill="#b02020"/>
+              <text x="40" y="166" font-family="DM Mono,monospace" font-size="10" fill="#b02020">M₃</text>
+              <text x="30" y="178" font-family="Nunito,sans-serif" font-size="9" fill="#b02020">(ngoài)</text>
+
+              <!-- tiếp tuyến -->
+              <line x1="45" y1="48" x2="195" y2="48" stroke="#5b3ec8" stroke-width="1.5"/>
+              <text x="50" y="42" font-family="Nunito,sans-serif" font-size="11" fill="#5b3ec8" font-weight="700">tiếp tuyến (d=R)</text>
+              <circle cx="120" cy="33" r="3" fill="#5b3ec8"/>
+              <line x1="120" y1="108" x2="120" y2="33" stroke="#5b3ec8" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+              <!-- nhãn (C) -->
+              <text x="180" y="168" font-family="Nunito,sans-serif" font-size="13" fill="#d48a10" font-weight="700">(C)</text>
+            </svg>
+            <div class="illus-caption">Vị trí của điểm và đường thẳng so với đường tròn (C)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHƯƠNG 5: Ba đường đặc biệt ===== -->
+  <div class="chapter c-teal">
+    <div class="ch-header">
+      <div class="ch-num">5</div>
+      <div class="ch-title">Ba đường đặc biệt trong tam giác</div>
+    </div>
+    <div class="ch-body">
+      <div class="two-col">
+        <div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Đường trung tuyến m_a (từ A đến trung điểm BC)</div><div class="fval">m_a² = (2b² + 2c² − a²) / 4</div></div>
+            <div class="fbox"><div class="fname">Đường phân giác t_a (từ A)</div><div class="fval">t_a² = bc · [(b+c)² − a²] / (b+c)²</div></div>
+            <div class="fbox"><div class="fname">Đường cao h_a (từ A)</div><div class="fval">h_a = 2S / a</div></div>
+          </div>
+          <div class="slabel">Các điểm đặc biệt</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Trọng tâm G — giao 3 trung tuyến</div><div class="fval">GA⃗ + GB⃗ + GC⃗ = 0⃗ ; G chia TT theo 2:1 tính từ đỉnh</div></div>
+            <div class="fbox"><div class="fname">Trực tâm H — giao 3 đường cao</div><div class="fval">AH ⊥ BC, BH ⊥ AC, CH ⊥ AB</div></div>
+            <div class="fbox"><div class="fname">Tâm nội tiếp I — giao 3 đường phân giác</div><div class="fval">r = S/p (r: bán kính nội tiếp)</div></div>
+            <div class="fbox"><div class="fname">Tâm ngoại tiếp O — giao 3 đường trung trực</div><div class="fval">OA = OB = OC = R</div></div>
+          </div>
+        </div>
+
+        <!-- SVG minh họa 3 đường đặc biệt -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="240" height="210" viewBox="0 0 240 210">
+              <!-- tam giác -->
+              <polygon points="120,18 20,188 220,188" fill="#d4f4ea" stroke="#0e7c61" stroke-width="1.8"/>
+              <!-- trung tuyến từ A đến M_a (trung điểm BC) -->
+              <line x1="120" y1="18" x2="120" y2="188" stroke="#5b3ec8" stroke-width="1.4" stroke-dasharray="5 3"/>
+              <circle cx="120" cy="188" r="3" fill="#5b3ec8"/>
+              <text x="125" y="183" font-family="DM Mono,monospace" font-size="9" fill="#5b3ec8">M_a</text>
+
+              <!-- đường cao từ A (A=120,18 đến BC y=188) -->
+              <line x1="120" y1="18" x2="120" y2="188" stroke="#e05a20" stroke-width="0"/>
+              <!-- thực ra đường cao từ B đến AC -->
+              <!-- AC: từ A(120,18) đến C(220,188). Phương trình AC: dx=100,dy=170. Foot từ B(20,188) -->
+              <!-- foot = A + ((B-A)·(C-A)/|C-A|²)*(C-A) -->
+              <!-- (B-A)=(-100,170), (C-A)=(100,170), dot=-10000+28900=18900, |CA|²=38900 -->
+              <!-- t=18900/38900≈0.486 → foot=(120+48.6,18+82.6)=(168.6,100.6) -->
+              <line x1="20" y1="188" x2="169" y2="101" stroke="#1aaa84" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <circle cx="169" cy="101" r="2.5" fill="#1aaa84"/>
+              <rect x="163" y="97" width="7" height="7" fill="none" stroke="#1aaa84" stroke-width="1" transform="rotate(-59 166 101)"/>
+
+              <!-- phân giác từ C (gần đúng) -->
+              <line x1="220" y1="188" x2="80" y2="80" stroke="#d48a10" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+              <!-- Trọng tâm G (giao 3 trung tuyến) ~ (120,132) -->
+              <circle cx="120" cy="131" r="4" fill="#5b3ec8"/>
+              <text x="126" y="130" font-family="Nunito,sans-serif" font-size="11" fill="#5b3ec8" font-weight="700">G</text>
+
+              <!-- đỉnh -->
+              <text x="114" y="12" font-family="Nunito,sans-serif" font-size="12" fill="#1a1a2e" font-weight="700">A</text>
+              <text x="8" y="200" font-family="Nunito,sans-serif" font-size="12" fill="#1a1a2e" font-weight="700">B</text>
+              <text x="222" y="200" font-family="Nunito,sans-serif" font-size="12" fill="#1a1a2e" font-weight="700">C</text>
+
+              <!-- chú thích -->
+              <rect x="8" y="8" width="80" height="56" rx="5" fill="white" fill-opacity="0.85" stroke="#e2e2dc" stroke-width="0.8"/>
+              <line x1="14" y1="20" x2="28" y2="20" stroke="#5b3ec8" stroke-width="1.5" stroke-dasharray="4 2"/>
+              <text x="32" y="23" font-family="Nunito,sans-serif" font-size="9" fill="#5b3ec8">Trung tuyến</text>
+              <line x1="14" y1="35" x2="28" y2="35" stroke="#1aaa84" stroke-width="1.5" stroke-dasharray="4 2"/>
+              <text x="32" y="38" font-family="Nunito,sans-serif" font-size="9" fill="#1aaa84">Đường cao</text>
+              <line x1="14" y1="50" x2="28" y2="50" stroke="#d48a10" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <text x="32" y="53" font-family="Nunito,sans-serif" font-size="9" fill="#d48a10">Phân giác</text>
+            </svg>
+            <div class="illus-caption">Trọng tâm G, đường cao, trung tuyến và phân giác trong △ABC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHƯƠNG 6: Hàm số bậc hai ===== -->
+  <div class="chapter c-purple">
+    <div class="ch-header">
+      <div class="ch-num">6</div>
+      <div class="ch-title">Hàm số & hàm số bậc hai</div>
+    </div>
+    <div class="ch-body">
+      <div class="two-col">
+        <div>
+          <div class="slabel">Hàm số bậc hai y = ax² + bx + c &nbsp;(a ≠ 0)</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">Biệt thức (discriminant)</div><div class="fval">Δ = b² − 4ac</div></div>
+            <div class="fbox"><div class="fname">Trục đối xứng</div><div class="fval">x = −b / (2a)</div></div>
+            <div class="fbox"><div class="fname">Đỉnh parabol V(x_V, y_V)</div><div class="fval">x_V = −b/(2a) ; y_V = −Δ/(4a)</div></div>
+            <div class="fbox"><div class="fname">Nghiệm (khi Δ ≥ 0)</div><div class="fval">x = (−b ± √Δ) / (2a)</div></div>
+          </div>
+          <div class="note">
+            · a &gt; 0 → parabol mở lên, đỉnh là <strong>cực tiểu</strong><br>
+            · a &lt; 0 → parabol mở xuống, đỉnh là <strong>cực đại</strong><br>
+            · Δ &gt; 0: cắt Ox tại 2 điểm · Δ = 0: tiếp xúc Ox · Δ &lt; 0: không cắt Ox
+          </div>
+        </div>
+
+        <!-- SVG parabol -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="240" height="200" viewBox="0 0 240 200">
+              <defs>
+                <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1 1L9 5L1 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+                </marker>
+              </defs>
+              <!-- trục -->
+              <line x1="15" y1="120" x2="225" y2="120" stroke="#ccc" stroke-width="1" marker-end="url(#arr-g)"/>
+              <line x1="120" y1="190" x2="120" y2="10" stroke="#ccc" stroke-width="1" marker-end="url(#arr-g)"/>
+              <text x="220" y="132" font-family="DM Mono,monospace" font-size="10" fill="#aaa">x</text>
+              <text x="126" y="14" font-family="DM Mono,monospace" font-size="10" fill="#aaa">y</text>
+
+              <!-- parabol a>0: y = (x-120)²/60 - 70, đỉnh (120,50) -->
+              <!-- đường cong parabol mở lên -->
+              <path d="M30 180 Q120 10 210 180" fill="#ede9fc" stroke="#5b3ec8" stroke-width="2" fill-opacity="0.5"/>
+
+              <!-- đỉnh -->
+              <circle cx="120" cy="50" r="3.5" fill="#5b3ec8"/>
+              <text x="128" y="50" font-family="Nunito,sans-serif" font-size="11" fill="#5b3ec8" font-weight="700">V (đỉnh)</text>
+
+              <!-- trục đối xứng -->
+              <line x1="120" y1="10" x2="120" y2="185" stroke="#5b3ec8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+              <text x="126" y="185" font-family="DM Mono,monospace" font-size="10" fill="#5b3ec8">x_V</text>
+
+              <!-- nghiệm x1, x2 -->
+              <circle cx="68" cy="120" r="3" fill="#c2420e"/>
+              <text x="60" y="113" font-family="DM Mono,monospace" font-size="10" fill="#c2420e">x₁</text>
+              <circle cx="172" cy="120" r="3" fill="#c2420e"/>
+              <text x="168" y="113" font-family="DM Mono,monospace" font-size="10" fill="#c2420e">x₂</text>
+
+              <!-- chú thích a>0 -->
+              <text x="20" y="30" font-family="Nunito,sans-serif" font-size="11" fill="#5b3ec8" font-weight="700">a &gt; 0</text>
+              <text x="20" y="44" font-family="Nunito,sans-serif" font-size="9" fill="#7a7a9a">mở lên</text>
+
+              <!-- parabol a<0 (nhỏ hơn, bên phải) - chỉ gợi ý -->
+              <path d="M152 165 Q195 80 238 165" fill="none" stroke="#e05a20" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.6"/>
+              <text x="200" y="75" font-family="Nunito,sans-serif" font-size="10" fill="#e05a20" font-weight="700">a &lt; 0</text>
+              <text x="200" y="87" font-family="Nunito,sans-serif" font-size="9" fill="#e05a20">mở xuống</text>
+            </svg>
+            <div class="illus-caption">Parabol a&gt;0 (mở lên) và a&lt;0 (mở xuống), đỉnh V, nghiệm x₁, x₂</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHƯƠNG 7: Dấu tam thức & BPT ===== -->
+  <div class="chapter c-red">
+    <div class="ch-header">
+      <div class="ch-num">7</div>
+      <div class="ch-title">Dấu của tam thức bậc hai & bất phương trình</div>
+    </div>
+    <div class="ch-body">
+      <div class="two-col">
+        <div>
+          <div class="slabel">Bảng xét dấu f(x) = ax² + bx + c</div>
+
+          <div class="fgrid col1">
+            <div class="fbox sbox-green" style="border-radius:var(--radius-sm)">
+              <div class="fname">Δ &lt; 0</div>
+              <div class="fval">f(x) cùng dấu với a với mọi x ∈ ℝ</div>
+            </div>
+            <div class="fbox sbox-amber" style="border-radius:var(--radius-sm)">
+              <div class="fname">Δ = 0, nghiệm kép x₀ = −b/(2a)</div>
+              <div class="fval">f(x) cùng dấu với a, trừ x = x₀ thì f(x₀) = 0</div>
+            </div>
+            <div class="fbox sbox-red" style="border-radius:var(--radius-sm)">
+              <div class="fname">Δ &gt; 0, hai nghiệm x₁ &lt; x₂</div>
+              <div class="fval">f(x) trái dấu với a khi x ∈ (x₁ ; x₂)<br>f(x) cùng dấu với a khi x &lt; x₁ hoặc x &gt; x₂</div>
+            </div>
+          </div>
+
+          <div class="slabel">Giải BPT bậc hai (a &gt; 0, Δ &gt; 0, nghiệm x₁ &lt; x₂)</div>
+          <div class="fgrid col1">
+            <div class="fbox"><div class="fname">ax² + bx + c &gt; 0</div><div class="fval">x &lt; x₁ &nbsp;hoặc&nbsp; x &gt; x₂</div></div>
+            <div class="fbox"><div class="fname">ax² + bx + c &lt; 0</div><div class="fval">x₁ &lt; x &lt; x₂</div></div>
+            <div class="fbox"><div class="fname">Khi Δ ≤ 0 và a &gt; 0</div><div class="fval">ax²+bx+c ≥ 0 ∀x ; BPT ax²+bx+c &lt; 0 vô nghiệm</div></div>
+          </div>
+        </div>
+
+        <!-- SVG minh họa bảng dấu -->
+        <div>
+          <div class="illus-wrap">
+            <svg class="fig" width="240" height="210" viewBox="0 0 240 210">
+              <!-- Bảng xét dấu tam thức Δ>0, a>0 -->
+              <!-- trục x -->
+              <line x1="15" y1="75" x2="230" y2="75" stroke="#ccc" stroke-width="1"/>
+              <!-- x1, x2 -->
+              <line x1="80" y1="65" x2="80" y2="85" stroke="#b02020" stroke-width="1.5"/>
+              <line x1="170" y1="65" x2="170" y2="85" stroke="#b02020" stroke-width="1.5"/>
+              <text x="76" y="60" font-family="DM Mono,monospace" font-size="12" fill="#b02020" text-anchor="middle">x₁</text>
+              <text x="170" y="60" font-family="DM Mono,monospace" font-size="12" fill="#b02020" text-anchor="middle">x₂</text>
+
+              <!-- dấu f(x): + - + -->
+              <text x="45" y="96" font-family="DM Mono,monospace" font-size="20" fill="#1aaa84" text-anchor="middle" font-weight="600">+</text>
+              <text x="125" y="96" font-family="DM Mono,monospace" font-size="20" fill="#b02020" text-anchor="middle" font-weight="600">−</text>
+              <text x="205" y="96" font-family="DM Mono,monospace" font-size="20" fill="#1aaa84" text-anchor="middle" font-weight="600">+</text>
+
+              <!-- dòng nhãn -->
+              <text x="20" y="73" font-family="Nunito,sans-serif" font-size="9" fill="#7a7a9a">−∞</text>
+              <text x="218" y="73" font-family="Nunito,sans-serif" font-size="9" fill="#7a7a9a">+∞</text>
+
+              <!-- vùng âm tô màu -->
+              <rect x="80" y="100" width="90" height="12" fill="#fdeaea" rx="2"/>
+              <text x="125" y="110" font-family="Nunito,sans-serif" font-size="9" fill="#b02020" text-anchor="middle">f(x) &lt; 0</text>
+
+              <!-- mũi tên chỉ nghiệm -->
+              <circle cx="80" cy="75" r="3.5" fill="none" stroke="#b02020" stroke-width="1.5"/>
+              <circle cx="170" cy="75" r="3.5" fill="none" stroke="#b02020" stroke-width="1.5"/>
+
+              <!-- parabol minh họa bên dưới -->
+              <path d="M20 198 Q125 118 230 198" fill="#ede9fc" stroke="#5b3ec8" stroke-width="1.8" fill-opacity="0.5"/>
+              <text x="14" y="155" font-family="DM Mono,monospace" font-size="10" fill="#5b3ec8">a &gt; 0</text>
+
+              <!-- vùng dương tô nhẹ trên parabol -->
+              <text x="42" y="136" font-family="Nunito,sans-serif" font-size="9" fill="#1aaa84">f &gt; 0</text>
+              <text x="196" y="136" font-family="Nunito,sans-serif" font-size="9" fill="#1aaa84">f &gt; 0</text>
+
+              <!-- nhãn x1 x2 dưới -->
+              <line x1="80" y1="130" x2="80" y2="200" stroke="#b02020" stroke-width="0.8" stroke-dasharray="3 3"/>
+              <line x1="170" y1="130" x2="170" y2="200" stroke="#b02020" stroke-width="0.8" stroke-dasharray="3 3"/>
+              <circle cx="80" cy="195" r="2.5" fill="#b02020"/>
+              <circle cx="170" cy="195" r="2.5" fill="#b02020"/>
+            </svg>
+            <div class="illus-caption">Bảng dấu f(x) khi a&gt;0, Δ&gt;0: âm trong (x₁;x₂), dương ngoài</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Toán 10 · SGK Kết nối tri thức · Ôn thi giữa kì II
+  </div>
+</div>
+</body>
+</html>
